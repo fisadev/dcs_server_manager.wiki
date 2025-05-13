@@ -43,7 +43,7 @@ and run it in your server. That's it!
 
 If you prefer, you can also clone and run the source code instead.
 
-It's also useful to add a Windows scheduled task to automatically start DSM when windows boot.
+It's also useful to add a Windows scheduled task to automatically start DSM when Windows boots.
 
 # Usage
 
