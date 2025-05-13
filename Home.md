@@ -246,7 +246,7 @@ When not in debug, we run the server using [Waitress](https://docs.pylonsproject
 
 ### The background jobs
 
-The background jobs are run using [APScheduler](https://apscheduler.readthedocs.io/en/stable/),
+The background jobs run using [APScheduler](https://apscheduler.readthedocs.io/en/stable/),
 which allows you to schedule function calls at specific times or intervals.
 
 The jobs are only used for two things:
