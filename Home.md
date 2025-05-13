@@ -288,7 +288,7 @@ For instance, we can't launch the DCS server (with `dsm/dcs.py:start()`) if the 
 DCS server executable and its parameters weren't configured.
 Or we can't list and upload mission files if the Saved Games folder wasn't specified.
 
-It's up to the user to configure everything that's needed, but it's the apps responsibility to:
+It's up to the user to configure everything that's needed, but it's the app's responsibility to:
 - Not crash if a setting is missing.
 - Inform the user about the missing setting when they try to do something that can't be done.
 
