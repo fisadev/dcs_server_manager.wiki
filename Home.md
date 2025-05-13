@@ -194,7 +194,7 @@ interact with DCS and SRS.
 
 ![image](https://github.com/user-attachments/assets/79d5b4ea-063a-4298-898a-fe392e56fd69)
 
-There's a **VERY** conscious effort to keep the code as clean as simple as possible.
+There's a **VERY** conscious effort to keep the code as clean and simple as possible.
 No abstraction or design pattern is justified unless it really makes things simpler.
 
 ### The web app
