@@ -61,7 +61,7 @@ Every setting has a helpful tooltip if you have any doubts.
 
 ### From other computers in your local network
 
-You can also connect to it from other computers in your local network. 
+You can also access DSM from other computers in your local network. 
 For instance, you might run the server in a desktop pc and log into DSM from your personal laptop.
 To do that you will probably need to add a firewall rule in the server to allow incoming 
 connections to the 9999 port (or whatever port you configured).
@@ -83,7 +83,7 @@ The UI can be protected with a password, but it still doesn't encrypt the connec
 safe for public exposure to the internet.
 
 If you still need to do it (can be pretty handy), then there are two safe options to consider 
-depending on your technical skills:
+depending on your technical knowledge:
 
 - You can use a VPN, this is the easiest option but usually means paying for some VPN service.
 - Or if you are comfortable with server management, you can set up a reverse proxy with SSL, like 
