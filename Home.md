@@ -1,5 +1,3 @@
-![icon](https://github.com/user-attachments/assets/e894695a-1eab-4172-b512-dd795a251c85)
-
 # DSM Docs
 
 1. [Intro](#intro)
@@ -12,11 +10,6 @@
 7. [Running from sources](#running-from-sources)
 8. [Compiling the .exe](#compiling-the-exe)
 9. [The inner workings of DSM](#the-inner-workings-of-dsm)
-   - [The web app](#the-web-app)
-   - [The backend of the web app](#the-backend-of-the-web-app)
-   - [The background jobs](#the-background-jobs)
-   - [The helper libraries](#the-helper-libraries)
-   - [The runner script and the exe](#the-runner-script-and-the-exe)
 
 # Intro
 
