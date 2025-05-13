@@ -43,6 +43,8 @@ and run it in your server. That's it!
 
 If you prefer, you can also clone and run the source code instead.
 
+It's also useful to add a Windows scheduled task to automatically start DSM when windows boot.
+
 # Usage
 
 Once it's running, use your favorite browser to access the URL displayed in the console (
