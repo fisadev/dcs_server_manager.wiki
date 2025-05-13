@@ -1,4 +1,4 @@
-![icon](https://github.com/user-attachments/assets/6cd31d71-1d8b-4be4-811c-d89931303114)
+![icon](https://github.com/user-attachments/assets/e894695a-1eab-4172-b512-dd795a251c85)
 
 # DSM Docs
 
@@ -79,7 +79,7 @@ New-NetFirewallRule -DisplayName "DSM" -Direction Inbound -LocalPort 9999 -Proto
 
 If you plan to do that, it's recommended to set up a password in the global settings section:
 
-![image](https://github.com/user-attachments/assets/40c2ce3c-56cb-489a-a06a-32a6a29d6f4b)
+![image](https://github.com/user-attachments/assets/fc9f63d0-d209-4807-a548-317255460360)
 
 ### From the outside world
 
