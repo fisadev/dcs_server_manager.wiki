@@ -112,6 +112,9 @@ the result as HTML.
 When in debug mode, we use the Flask server itself. 
 Otherwise we run the server using [Waitress](https://docs.pylonsproject.org/projects/waitress/en/stable/).
 
+The backend listens to the `9999` port by default, and from any ips. 
+But that can be configured in the global settings.
+
 ### The background jobs
 
 The background jobs are run using [APScheduler](https://apscheduler.readthedocs.io/en/stable/),
@@ -150,6 +153,15 @@ everywhere in the web app, etc.
 This will never need to manage two DCS servers at the same time.
 Just run two DSMs instead.
 
+Many of the methods in these libraries require specific configs to be correctly set to be able 
+to work.
+For instance, we can't launch the DCS server (with `dsm.dcs.start`) if the path to the 
+DCS server executable and its parameters weren't configured.
+Or we can't list and upload mission files if the Saved Games folder wasn't specified.
+
+It's up to the user to configure everything that's needed, but it's the apps responsibility to:
+- Not crash if a setting is missing.
+- Inform the user about the missing setting when they try to do something that can't be done.
 
 ### Configs
 
@@ -180,6 +192,10 @@ def start():
     # ...
 ```
 
+The config is stored and read from a single json file, by default named `dsm.config`.
+But when running the app, it's possible to specify a different config file with the `--config-path`
+parameter.
+
 ### Logs
 
 In normal mode, logs in this app are used as a means to show info to the USER, not for a developer 
@@ -193,6 +209,9 @@ In debug mode, the logs are also used to show debug info to the developer.
 
 So when adding a log line use this rule of thumb: should a normal user see this? No? Then use 
 DEBUG level.
+
+The logs are saved in a single file, by default `dsm.log` in the same folder than the config.
+But this can be changed in the configuration, and even be disabled completely.
 
 ### The runner script and the exe
 
