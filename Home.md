@@ -87,7 +87,7 @@ depending on your technical knowledge:
 
 - You can use a VPN, this is the easiest option but usually means paying for some VPN service.
 - Or if you are comfortable with server management, you can set up a reverse proxy with SSL, like 
-  Nginx. This more complex but allows you to use your own domain name and SSL certs.
+  Nginx. This is more complex but allows you to use your own domain name and SSL certs.
 
 So if you aren't doing any of those two things, we strongly recommend you do not forward ports in
 your router to expose DSM to the outside world by itself.
