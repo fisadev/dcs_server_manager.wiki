@@ -10,6 +10,7 @@
    - [Configs](#configs)
    - [Logs](#logs)
    - [The runner script and the exe](#the-runner-script-and-the-exe)
+   - [The DCS hook](#the-dcs-hook)
 4. [Security](#security)
 
 ## Running the code
@@ -203,6 +204,36 @@ static files, etc) inside the exe itself.
 This means we need some little tricks to access those files from the code when running from the 
 exe, detecting where those files get unpacked.
 That's found in `dsm.config.get_data_path()`.
+
+### The DCS hook
+
+The DCS server doesn't easily share data regarding the current active mission and connected players.
+It has a running API (the one we use to check for responsiveness in `dsm.dcs.is_responsive`, but it's 
+encrypted and it's a pain to try to guess how it works.
+Instead, it's possible to extract that data with a hook running inside the DCS server itself.
+
+A hook in DCS is a Lua script that runns inside the game, along it.
+It must be placed in `[Saved Games]\[DCS.your_server]\Scripts\Hooks`, and it can hook functions
+to specific events in the simulation.
+
+DSM's hook is very simple (a template can be seen in `templates/dsm_hook.lua`. 
+It only hooks up a single function to the `onSimulationFrame`.
+The hooked function extracts the name of the mission and players, and then posts that info to DSM
+via an HTTP request.
+
+This is simple, fast, and very resilient.
+Instead of trying to listen to all events and keeping track of current players, mission, etc, we just 
+post the summary of the up to date info every few seconds.
+If DSM dies and reboots, or if DCS dies and reboots, a few seconds later the info will be up to 
+date.
+
+This has negligible performance impact in the DCS server itself, as it's a very small request 
+every 10 seconds.
+
+Still, just in case, this is optional.
+The installation is done via the web UI itself, and the user may opt not to do it.
+If that's the case, we simply won't have mission and players info to display.
+All the rest keeps working, the only thing going through the hook is the misison and players info.
 
 ## Security
 
