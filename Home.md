@@ -323,6 +323,8 @@ def start():
 
 #### dsm/logs.py
 
+Another easy to use singleton, with utilities to setup logs, clear them, archive them, etc.
+
 In normal mode, logs in this app are used as a means to show info to the USER, not for a developer 
 debugging the app.
 The UI allows the user to see those logs, archive them, etc.
