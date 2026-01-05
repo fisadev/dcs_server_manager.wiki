@@ -176,11 +176,11 @@ uv run env DEBUG=1 python run.py
 
 # Compiling the exe
 
-To compile the exe you will need a Windows installation. 
+To compile the exe you will need a Windows installation with a Bash shell (for instance, installed with Git for Windows). 
 After cloning the repo and installing the dependencies, you can do it by running this command:
 
 ```bash
-uv run pyinstaller --name dsm --icon ./static/icon.ico --onefile run.py --add-data "templates:templates" --add-data "static:static" --clean
+bash compile_exe.sh
 ```
 
 The new `dsm.exe` compiled executable will be in the `dist` folder.
