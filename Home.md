@@ -194,7 +194,7 @@ The new `dsm.exe` compiled executable will be in the `dist` folder.
 In short, DSM is a simple web app with some background jobs, and some custom made libraries to 
 interact with DCS and SRS. 
 
-<img width="1696" height="1323" alt="image" src="https://github.com/user-attachments/assets/c4a3077f-7174-4a85-86d4-16e788cd6ffa" />
+![image](https://github.com/user-attachments/assets/6757936d-4226-47be-82af-3636f2686bec)
 
 There's a **VERY** conscious effort to keep the code as clean and simple as possible.
 No abstraction or design pattern is justified unless it really makes things simpler.
