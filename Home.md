@@ -106,14 +106,15 @@ web UI: DCS, SRS, and Server Manager.
 
 # DCS Hook
 
-The only easy way to get the current mission and players list of a DCS server, is by adding a hook
-that shares that info with DSM.
+The only easy way to pause/unpause DCS running missions, and to get the current mission and players 
+list of a DCS server, is by adding a hook that shares that info with DSM.
 
 A hook in DCS is a Lua script that runns inside the game server.
 Hooks are stored in `[Saved Games]\[DCS.your_server]\Scripts\Hooks`, and run along your missions when the DCS server is alive.
 
 DSM's hook is very simple (a template can be seen in `templates/dsm_hook.lua` if you are curious). 
-It just sends the mission name and players list to DSM once every 10 seconds.
+It just sends the mission name and players list to DSM once every few seconds, and asks DSM if it should 
+pause or unpause the mission.
 
 This is simple, fast, and very resilient.
 If DSM dies and reboots, or if DCS dies and reboots, a few seconds later the info will be up to 
@@ -121,8 +122,9 @@ date.
 And it has practically no performance impact in the DCS server itself.
 
 Still, just in case, this is optional.
-If you don't install the hook, DSM simply won't have mission and players info to display.
-All the other features keep working, the only thing going through the hook is the misison and players info.
+If you don't install the hook, DSM simply won't be able to pause/unpause the DCS server, and won't have 
+mission and players info to display.
+All the other features will keep working just fine.
 
 The installation is super simple, via the web UI itself:
 
