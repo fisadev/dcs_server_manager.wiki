@@ -126,9 +126,11 @@ If you don't install the hook, DSM simply won't be able to pause/unpause the DCS
 mission and players info to display.
 All the other features will keep working just fine.
 
-The installation is super simple, via the web UI itself:
+The installation is super simple, via the web UI itself (remember to trigger a restart of the DCS Server afterwards, so DCS loads the hook on boot):
 
-![image](https://github.com/user-attachments/assets/2f090d36-5b03-4419-b4c0-1142cbd1a691)
+![hook_install](https://github.com/user-attachments/assets/d402c105-6343-42f4-b03b-3c5df5b98871)
+
+When you update to newer versions of DSM, DSM itself will remind you to update the hook as well.
 
 # Logs
 
