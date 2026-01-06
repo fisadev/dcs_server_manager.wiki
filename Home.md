@@ -74,7 +74,7 @@ New-NetFirewallRule -DisplayName "DSM" -Direction Inbound -LocalPort 9999 -Proto
 
 If you plan to do that, it's recommended to set up a password in the global settings section:
 
-![image](https://github.com/user-attachments/assets/fc9f63d0-d209-4807-a548-317255460360)
+![password_set](https://github.com/user-attachments/assets/5ac7d024-41c7-489e-8e70-3ad48ca708b0)
 
 ### From the outside world
 
