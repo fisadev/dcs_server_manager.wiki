@@ -21,7 +21,7 @@ crash.
 
 And the best part: it's just a single exe that you download and run. Easiest possible setup.
 
-![readme_screenshot](https://github.com/user-attachments/assets/0a3e6f4c-f3ab-472f-b1ad-60fb48efa74a)
+![readme_screenshot](https://github.com/user-attachments/assets/f6f45b4d-7f0e-4169-90e7-df1399376bcd)
 
 The main features are:
 
@@ -55,7 +55,7 @@ Once it's running, use your favorite browser to access the URL displayed in the 
 The two config sections that you 100% should set up first are the DCS server and SRS server 
 settings (including the DCS Hook), so DSM can let you administer them.
 
-![initial_settings](https://github.com/user-attachments/assets/f39f25e0-47c9-46ec-85e5-90c87cf42149)
+![initial_settings](https://github.com/user-attachments/assets/26e82c6c-460b-4382-a113-66ad427895c6)
 
 Every setting has a helpful tooltip if you have any doubts.
 
@@ -76,7 +76,7 @@ New-NetFirewallRule -DisplayName "DSM" -Direction Inbound -LocalPort 9999 -Proto
 
 If you plan to do that, it's recommended to set up a password in the global settings section:
 
-![image](https://github.com/user-attachments/assets/fc9f63d0-d209-4807-a548-317255460360)
+![password_set](https://github.com/user-attachments/assets/5ac7d024-41c7-489e-8e70-3ad48ca708b0)
 
 ### From the outside world
 
@@ -128,16 +128,18 @@ If you don't install the hook, DSM simply won't be able to pause/unpause the DCS
 mission and players info to display.
 All the other features will keep working just fine.
 
-The installation is super simple, via the web UI itself:
+The installation is super simple, via the web UI itself (remember to trigger a restart of the DCS Server afterwards, so DCS loads the hook on boot):
 
-![image](https://github.com/user-attachments/assets/2f090d36-5b03-4419-b4c0-1142cbd1a691)
+![hook_install](https://github.com/user-attachments/assets/d402c105-6343-42f4-b03b-3c5df5b98871)
+
+When you update to newer versions of DSM, DSM itself will remind you to update the hook as well.
 
 # Logs
 
 The logs are saved in a single file, by default `dsm.log` in the same folder than the config.
 But this can be changed in the configuration, and even be disabled completely.
 
-![image](https://github.com/user-attachments/assets/17873fb4-d3a2-430c-bfc9-168f1779d6b4)
+![logs](https://github.com/user-attachments/assets/7918dd61-5a5d-44d2-8ff6-48020d0e991c)
 
 Logs are useful because they show you two main things:
 - Stats about your server over time: CPU, RAM, players, etc.
@@ -214,17 +216,18 @@ Instead it uses [HTMX](https://htmx.org/): a very simple and powerful library to
 in a declarative way, using HTML attributes to define the behavior of the app, relying heavily 
 on server-side rendering.
 
-For instance, the icon that shows the current status of the DCS server is just this:
+For instance, a button that sends an ajax request to start the DCS server and shows the result in a div can be done with just a single line in the frontend:
 
 ```html
-<span hx-get="/dcs/status/short" hx-trigger="load, every 5s"></span>
+<button hx-post="/dcs/start" hx-target="#dcs-status">Start</button>
 ```
 
-That's it! The front will automatically do an AJAX request to `/dcs/status/short` on load and 
-again every 5 seconds, the endpoint returns the icon, and HTMX puts the result inside the span.
+That's it! The front will automatically do an AJAX request to `/dcs/start` on click, 
+the endpoint returns some HTML with the result of the action, and HTMX puts that result 
+inside the specified `#dcs-status` div.
 Look ma, no JavaScript!
 
-Form submissions, file uploads, server actions, retrieving logs, etc, all done this way.
+Form submissions, file uploads, server actions, retrieving status and logs, etc, all done this way.
 
 HTMX made the code so, so much easier to read and maintain, and the web app so much faster compared 
 to using "big frameworks" :)
