@@ -19,6 +19,8 @@ change missions, restart, monitor status, download tracks, etc.
 It can even run in the background and automatically restart your DCS and SRS servers when they 
 crash.
 
+And the best part: it's just a single exe that you download and run. Easiest possible setup.
+
 ![readme_screenshot](https://github.com/user-attachments/assets/0a3e6f4c-f3ab-472f-b1ad-60fb48efa74a)
 
 The main features are:
