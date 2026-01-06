@@ -137,7 +137,7 @@ When you update to newer versions of DSM, DSM itself will remind you to update t
 The logs are saved in a single file, by default `dsm.log` in the same folder than the config.
 But this can be changed in the configuration, and even be disabled completely.
 
-![image](https://github.com/user-attachments/assets/17873fb4-d3a2-430c-bfc9-168f1779d6b4)
+![logs](https://github.com/user-attachments/assets/7918dd61-5a5d-44d2-8ff6-48020d0e991c)
 
 Logs are useful because they show you two main things:
 - Stats about your server over time: CPU, RAM, players, etc.
