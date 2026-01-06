@@ -214,17 +214,18 @@ Instead it uses [HTMX](https://htmx.org/): a very simple and powerful library to
 in a declarative way, using HTML attributes to define the behavior of the app, relying heavily 
 on server-side rendering.
 
-For instance, the icon that shows the current status of the DCS server is just this:
+For instance, a button that sends an ajax request to start the DCS server and shows the result in a div can be done with just a single line in the frontend:
 
 ```html
-<span hx-get="/dcs/status/short" hx-trigger="load, every 5s"></span>
+<button hx-post="/dcs/start" hx-target="#dcs-status">Start</button>
 ```
 
-That's it! The front will automatically do an AJAX request to `/dcs/status/short` on load and 
-again every 5 seconds, the endpoint returns the icon, and HTMX puts the result inside the span.
+That's it! The front will automatically do an AJAX request to `/dcs/start` on click, 
+the endpoint returns some HTML with the result of the action, and HTMX puts that result 
+inside the specified `#dcs-status` div.
 Look ma, no JavaScript!
 
-Form submissions, file uploads, server actions, retrieving logs, etc, all done this way.
+Form submissions, file uploads, server actions, retrieving status and logs, etc, all done this way.
 
 HTMX made the code so, so much easier to read and maintain, and the web app so much faster compared 
 to using "big frameworks" :)
