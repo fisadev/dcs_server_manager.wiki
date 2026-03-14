@@ -171,13 +171,13 @@ uv sync
 ```
 6. Run the server:
 ```bash
-uv run python run.py
+uv run run.py
 ```
 
 You can also run it in debug mode, which will automatically reload the server when you change any 
 code and also print a lot more debug info:
 ```bash
-uv run env DEBUG=1 python run.py
+env DEBUG=1 uv run run.py
 ```
 
 # Compiling the exe
